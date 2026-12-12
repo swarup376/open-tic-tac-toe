@@ -1,0 +1,10 @@
+  if (result && result !== draw) {
+    result.line.forEach((i) = cells[i].classList.add(win));
+    statusEl.textContent = `${result.winner} wins!`;
+  } else if (result === draw) {
+    statusEl.textContent = It's a draw.;
+  } else {
+    statusEl.textContent = `${turn}'s turn`;
+  }
+
+  document.title = `${statusEl.textContent} · Open Tic-Tac-Toe`;    ← add this
