@@ -1,0 +1,16 @@
+{
+  "name": "open-tic-tac-toe",
+  "version": "1.0.0",
+  "description": "A small, dependency-free tic-tac-toe game for the browser with an unbeatable computer opponent.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Swarupananda Jena",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/swarup376/open-tic-tac-toe.git"
+  }
+}
