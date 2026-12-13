@@ -26,6 +26,27 @@ const cells = Array.from({ length: 9 }, (_, i) => {
 });
 
 function newGame() {
+  try {
+    const savedScores = localStorage.getItem("scores")
+
+    if (savedScores !== null) {
+      const savedScoresParsed = JSON.parse(savedScores)
+
+      if (typeof savedScoresParsed !== "object" || 
+          typeof savedScoresParsed.O !== "number" || 
+          typeof savedScoresParsed.X !== "number" || 
+          typeof savedScoresParsed.draw !== "number" ||
+          !isFinite(savedScoresParsed.O) ||
+          !isFinite(savedScoresParsed.X) ||
+          !isFinite(savedScoresParsed.draw)) return;
+
+      scores.O = savedScoresParsed.O
+      scores.X = savedScoresParsed.X
+      scores.draw = savedScoresParsed.draw
+    }
+
+  } catch (err) {}
+  
   board = Array(9).fill(null);
   turn = "X";
   over = false;
@@ -47,6 +68,11 @@ function place(i) {
   if (result) {
     over = true;
     scores[result === "draw" ? "draw" : result.winner]++;
+    
+    try {
+      localStorage.setItem("scores", JSON.stringify(scores))
+    } catch (err) {}
+
   } else {
     turn = turn === "X" ? "O" : "X";
   }
