@@ -10,7 +10,37 @@ const scoreEls = {
   draw: document.getElementById("score-d"),
 };
 
-const scores = { X: 0, O: 0, draw: 0 };
+const SCORES_KEY = "open-tic-tac-toe-scores";
+
+function loadScores() {
+  const defaults = { X: 0, O: 0, draw: 0 };
+  try {
+    const raw = localStorage.getItem(SCORES_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return defaults;
+    }
+    return {
+      X: Number.isInteger(parsed.X) && parsed.X >= 0 ? parsed.X : 0,
+      O: Number.isInteger(parsed.O) && parsed.O >= 0 ? parsed.O : 0,
+      draw: Number.isInteger(parsed.draw) && parsed.draw >= 0 ? parsed.draw : 0,
+    };
+  } catch {
+    // localStorage unavailable or holds bad data: start from 0.
+    return defaults;
+  }
+}
+
+function saveScores() {
+  try {
+    localStorage.setItem(SCORES_KEY, JSON.stringify(scores));
+  } catch {
+    // localStorage unavailable: keep the score in memory only.
+  }
+}
+
+const scores = loadScores();
 let board;
 let turn;
 let over;
@@ -74,6 +104,7 @@ function render(result = null) {
   scoreEls.X.textContent = scores.X;
   scoreEls.O.textContent = scores.O;
   scoreEls.draw.textContent = scores.draw;
+  saveScores();
 }
 
 restartEl.addEventListener("click", newGame);
