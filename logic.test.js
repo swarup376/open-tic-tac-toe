@@ -1,7 +1,7 @@
 // Run with: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getResult, bestMove } from "./logic.js";
+import { getResult, bestMove, resetScores } from "./logic.js";
 
 const _ = null;
 
@@ -47,4 +47,11 @@ test("computer never loses against every possible opponent line", () => {
     }
   }
   explore(Array(9).fill(null));
+});
+
+test("resetScores sets every counter back to 0 in place", () => {
+  const scores = { X: 3, O: 1, draw: 2 };
+  const returned = resetScores(scores);
+  assert.deepEqual(scores, { X: 0, O: 0, draw: 0 });
+  assert.equal(returned, scores);
 });
