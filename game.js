@@ -1,9 +1,10 @@
-import { getResult, bestMove } from "./logic.js";
+import { getResult, bestMove, resetScores } from "./logic.js";
 
 const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
 const modeEl = document.getElementById("mode");
 const restartEl = document.getElementById("restart");
+const resetScoreEl = document.getElementById("reset-score");
 const scoreEls = {
   X: document.getElementById("score-x"),
   O: document.getElementById("score-o"),
@@ -71,6 +72,10 @@ function render(result = null) {
     statusEl.textContent = `${turn}'s turn`;
   }
 
+  renderScores();
+}
+
+function renderScores() {
   scoreEls.X.textContent = scores.X;
   scoreEls.O.textContent = scores.O;
   scoreEls.draw.textContent = scores.draw;
@@ -78,5 +83,9 @@ function render(result = null) {
 
 restartEl.addEventListener("click", newGame);
 modeEl.addEventListener("change", newGame);
+resetScoreEl.addEventListener("click", () => {
+  resetScores(scores);
+  renderScores();
+});
 
 newGame();

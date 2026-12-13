@@ -17,6 +17,12 @@ export function getResult(board) {
   return board.every(Boolean) ? "draw" : null;
 }
 
+/** Sets every counter in a score object (e.g. { X, O, draw }) back to 0, in place. */
+export function resetScores(scores) {
+  for (const key of Object.keys(scores)) scores[key] = 0;
+  return scores;
+}
+
 /** Best move for `player` using minimax; the computer never loses. */
 export function bestMove(board, player) {
   const opponent = player === "X" ? "O" : "X";

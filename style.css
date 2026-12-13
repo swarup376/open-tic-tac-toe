@@ -79,8 +79,9 @@ select, button {
 .cell.win { background: var(--win); }
 .cell:focus-visible { outline: 3px solid var(--o); outline-offset: 2px; }
 
-.score { display: flex; gap: 1.5rem; color: var(--muted); }
+.score { display: flex; gap: 1.5rem; align-items: center; color: var(--muted); }
 .score strong { color: var(--fg); }
+.score button { font-size: 0.85rem; padding: 0.2rem 0.6rem; }
 
 footer { color: var(--muted); font-size: 0.9rem; }
 footer a { color: inherit; }
