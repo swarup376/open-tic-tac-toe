@@ -1,7 +1,7 @@
 // Run with: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getResult, bestMove } from "./logic.js";
+import { getResult, bestMove, buildLines, LINES_4 } from "./logic.js";
 
 const _ = null;
 
@@ -47,4 +47,58 @@ test("computer never loses against every possible opponent line", () => {
     }
   }
   explore(Array(9).fill(null));
+});
+
+test("3x3 lines keep their order and contents", () => {
+  assert.deepEqual(buildLines(3, 3), [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6],
+  ]);
+});
+
+test("a 4x4 board has ten lines of four", () => {
+  const lines = buildLines(4, 4);
+  assert.equal(lines.length, 10);
+  for (const line of lines) assert.equal(line.length, 4);
+  assert.deepEqual(lines.at(-2), [0, 5, 10, 15]);
+  assert.deepEqual(lines.at(-1), [3, 6, 9, 12]);
+});
+
+test("detects a 4 in a row win", () => {
+  const board = [
+    "X", "X", "X", "X",
+    "O", "O", _, _,
+    _, _, _, _,
+    _, _, _, _,
+  ];
+  assert.deepEqual(getResult(board, LINES_4), { winner: "X", line: [0, 1, 2, 3] });
+});
+
+test("detects a 4 in a column and a diagonal win", () => {
+  const column = [_ , _, "O", _, _, _, "O", _, _, _, "O", _, _, _, "O", _];
+  assert.deepEqual(getResult(column, LINES_4), { winner: "O", line: [2, 6, 10, 14] });
+
+  const diagonal = ["X", _, _, _, _, "X", _, _, _, _, "X", _, _, _, _, "X"];
+  assert.deepEqual(getResult(diagonal, LINES_4), { winner: "X", line: [0, 5, 10, 15] });
+});
+
+test("a 4x4 board does not count a run across a row boundary", () => {
+  const board = [
+    _, "X", _, "X",
+    "X", _, "X", _,
+    _, _, _, _,
+    _, _, _, _,
+  ];
+  assert.equal(getResult(board, LINES_4), null);
+});
+
+test("a full 4x4 board with no line is a draw", () => {
+  const board = [
+    "X", "X", "O", "O",
+    "O", "O", "X", "X",
+    "X", "X", "O", "O",
+    "O", "O", "X", "X",
+  ];
+  assert.equal(getResult(board, LINES_4), "draw");
 });
