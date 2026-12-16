@@ -1,17 +1,41 @@
 // Pure game logic: no DOM, so it can be unit-tested with Node.
 
-export const LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-  [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
-  [0, 4, 8], [2, 4, 6],            // diagonals
-];
+/**
+ * Every winning line on a `size`×`size` board with `winLength` in a row:
+ * rows first, then columns, then the two long diagonals. For a 3×3 board the
+ * order and the contents are the ones the 3×3 game always used.
+ */
+export function buildLines(size, winLength = size) {
+  const lines = [];
+
+  for (let row = 0; row < size; row++) {
+    for (let start = 0; start + winLength <= size; start++) {
+      lines.push(Array.from({ length: winLength }, (_, k) => row * size + start + k));
+    }
+  }
+  for (let col = 0; col < size; col++) {
+    for (let start = 0; start + winLength <= size; start++) {
+      lines.push(Array.from({ length: winLength }, (_, k) => (start + k) * size + col));
+    }
+  }
+  if (winLength <= size) {
+    lines.push(Array.from({ length: winLength }, (_, k) => k * size + k));
+    lines.push(Array.from({ length: winLength }, (_, k) => k * size + (size - 1 - k)));
+  }
+
+  return lines;
+}
+
+export const LINES = buildLines(3, 3);
+export const LINES_4 = buildLines(4, 4);
 
 /** Returns { winner: "X" | "O", line: number[] }, "draw", or null if the game is still on. */
-export function getResult(board) {
-  for (const line of LINES) {
-    const [a, b, c] = line;
-    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      return { winner: board[a], line };
+export function getResult(board, lines = LINES) {
+  for (const line of lines) {
+    const first = board[line[0]];
+    if (!first) continue;
+    if (line.every((cell) => board[cell] === first)) {
+      return { winner: first, line };
     }
   }
   return board.every(Boolean) ? "draw" : null;
