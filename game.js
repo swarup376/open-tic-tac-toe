@@ -54,6 +54,7 @@ function place(i) {
 }
 
 function render(result = null) {
+  boardEl.dataset.turn = turn;
   cells.forEach((cell, i) => {
     const mark = board[i] ?? "";
     cell.textContent = mark;
