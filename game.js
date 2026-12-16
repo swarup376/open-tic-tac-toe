@@ -70,6 +70,7 @@ function render(result = null) {
   } else {
     statusEl.textContent = `${turn}'s turn`;
   }
+  document.title = `${statusEl.textContent} · Tic-Tac-Toe`;
 
   scoreEls.X.textContent = scores.X;
   scoreEls.O.textContent = scores.O;
