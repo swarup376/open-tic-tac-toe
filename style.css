@@ -84,3 +84,16 @@ select, button {
 
 footer { color: var(--muted); font-size: 0.9rem; }
 footer a { color: inherit; }
+/* Hover preview for player X */
+.board[data-turn="X"] .cell:not(:disabled):hover::after {
+  content: "X";
+  color: var(--x);
+  opacity: 0.25;
+}
+
+/* Hover preview for player O */
+.board[data-turn="O"] .cell:not(:disabled):hover::after {
+  content: "O";
+  color: var(--o);
+  opacity: 0.25;
+}
