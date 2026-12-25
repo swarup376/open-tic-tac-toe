@@ -27,6 +27,12 @@ test("computer takes a winning move", () => {
   assert.equal(bestMove(["O", "O", _, "X", "X", _, _, _, _], "O"), 2);
 });
 
+test("computer wins immediately instead of blocking a threat first", () => {
+  // Blocking X at 2 sets up a later win at 5 or 6, but 5 wins this turn.
+  const board = ["X", "X", _, "O", "O", _, _, "X", _];
+  assert.equal(bestMove(board, "O"), 5);
+});
+
 test("computer blocks the opponent", () => {
   assert.equal(bestMove(["X", "X", _, _, "O", _, _, _, _], "O"), 2);
 });
