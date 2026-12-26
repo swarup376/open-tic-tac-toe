@@ -50,8 +50,36 @@ function place(i) {
   } else {
     turn = turn === "X" ? "O" : "X";
   }
+
+  // Disabling the focused square drops focus, even on the computer's turn.
+  const focused = boardEl.querySelector(":focus-visible");
   render(result);
+  if (focused?.disabled) {
+    if (over) restartEl.focus();
+    else focusNext(focused, 1);
+  }
 }
+
+// Left and right wrap in reading order so even isolated squares are reachable.
+// Up and down wrap within the same column.
+function focusNext(cell, step) {
+  let i = cells.indexOf(cell);
+  for (let n = 0; n < cells.length; n++) {
+    i = (i + step + cells.length) % cells.length;
+    if (!cells[i].disabled) {
+      cells[i].focus();
+      return;
+    }
+  }
+}
+
+boardEl.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  focusNext(event.target, step);
+});
 
 function render(result = null) {
   cells.forEach((cell, i) => {
